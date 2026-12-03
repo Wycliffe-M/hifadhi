@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { DeliveriesModule } from './deliveries/deliveries.module';
 import { CropsModule } from './crops/crops.module';
 import { MembersModule } from './members/members.module';
+import { LossesModule } from './losses/losses.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { MembersModule } from './members/members.module';
     DeliveriesModule,
     CropsModule,
     MembersModule,
+    LossesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
