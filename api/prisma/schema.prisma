@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FARMER
+  OFFICER
+  ADMIN
+}
+
+enum Grade {
+  A
+  B
+  C
+  REJECTED
+}
+
+enum LossCause {
+  PESTS
+  MOULD
+  POOR_DRYING
+  SPOILAGE
+  THEFT
+  TRANSPORT_DAMAGE
+  OTHER
+}
+
+model Cooperative {
+  id           Int           @id @default(autoincrement())
+  name         String
+  county       String
+  createdAt    DateTime      @default(now())
+  members      User[]
+  deliveries   Delivery[]
+  losses       LossRecord[]
+  priceReports PriceReport[]
+}
+
+model User {
+  id            Int          @id @default(autoincrement())
+  phone         String       @unique
+  name          String
+  pinHash       String
+  role          Role         @default(FARMER)
+  cooperativeId Int?
+  cooperative   Cooperative? @relation(fields: [cooperativeId], references: [id])
+  createdAt     DateTime     @default(now())
+  deliveries    Delivery[]   @relation("FarmerDeliveries")
+  recorded      Delivery[]   @relation("RecordedDeliveries")
+  losses        LossRecord[]
+  priceReports  PriceReport[]
+}
+
+model Crop {
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  deliveries   Delivery[]
+  losses       LossRecord[]
+  priceReports PriceReport[]
+}
+
+model Delivery {
+  id            Int         @id @default(autoincrement())
+  receiptNo     String      @unique
+  farmerId      Int
+  recordedById  Int
+  cooperativeId Int
+  cropId        Int
+  quantityKg    Decimal     @db.Decimal(10, 2)
+  grade         Grade
+  moisturePct   Decimal?    @db.Decimal(4, 1)
+  deliveredAt   DateTime    @default(now())
+  farmer        User        @relation("FarmerDeliveries", fields: [farmerId], references: [id])
+  recordedBy    User        @relation("RecordedDeliveries", fields: [recordedById], references: [id])
+  cooperative   Cooperative @relation(fields: [cooperativeId], references: [id])
+  crop          Crop        @relation(fields: [cropId], references: [id])
+
+  @@index([farmerId, deliveredAt])
+  @@index([cooperativeId, cropId])
+}
+
+model LossRecord {
+  id            Int         @id @default(autoincrement())
+  cooperativeId Int
+  cropId        Int
+  recordedById  Int
+  cause         LossCause
+  quantityKg    Decimal     @db.Decimal(10, 2)
+  notes         String?
+  occurredAt    DateTime    @default(now())
+  cooperative   Cooperative @relation(fields: [cooperativeId], references: [id])
+  crop          Crop        @relation(fields: [cropId], references: [id])
+  recordedBy    User        @relation(fields: [recordedById], references: [id])
+
+  @@index([cooperativeId, cropId])
+}
+
+model PriceReport {
+  id            Int         @id @default(autoincrement())
+  cropId        Int
+  cooperativeId Int
+  reportedById  Int
+  market        String
+  pricePerKg    Decimal     @db.Decimal(8, 2)
+  reportedAt    DateTime    @default(now())
+  crop          Crop        @relation(fields: [cropId], references: [id])
+  cooperative   Cooperative @relation(fields: [cooperativeId], references: [id])
+  reportedBy    User        @relation(fields: [reportedById], references: [id])
+
+  @@index([cropId, reportedAt])
+}
