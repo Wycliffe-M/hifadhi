@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx'
 import LogLoss from './pages/LogLoss.jsx'
 import Login from './pages/Login.jsx'
 import MyDeliveries from './pages/MyDeliveries.jsx'
+import Prices from './pages/Prices.jsx'
 import RecordDelivery from './pages/RecordDelivery.jsx'
 import Register from './pages/Register.jsx'
 import Stock from './pages/Stock.jsx'
@@ -18,6 +19,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/prices" element={<Prices />} />
 
           <Route element={<ProtectedRoute roles={['OFFICER']} />}>
             <Route path="/deliveries/new" element={<RecordDelivery />} />

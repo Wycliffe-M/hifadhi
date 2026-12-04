@@ -1,19 +1,23 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import { NavLink, Outlet } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 // Only link to pages that exist for that role.
 const NAV = {
   OFFICER: [
-    { to: '/deliveries/new', label: 'Record delivery' },
-    { to: '/stock', label: 'Stock' },
-    { to: '/losses/new', label: 'Log loss' },
+    { to: "/deliveries/new", label: "Record delivery" },
+    { to: "/stock", label: "Stock" },
+    { to: "/losses/new", label: "Log loss" },
+    { to: "/prices", label: "Prices" },
   ],
-  FARMER: [{ to: '/my-deliveries', label: 'My deliveries' }],
-}
+  FARMER: [
+    { to: "/my-deliveries", label: "My deliveries" },
+    { to: "/prices", label: "Prices" },
+  ],
+};
 
 export default function Layout() {
-  const { user, logout } = useAuth()
-  const links = NAV[user.role] ?? []
+  const { user, logout } = useAuth();
+  const links = NAV[user.role] ?? [];
 
   return (
     <div className="min-h-screen">
@@ -21,9 +25,7 @@ export default function Layout() {
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <span className="text-xl font-bold">Hifadhi</span>
           <div className="flex items-center gap-3">
-            <span className="text-sm uppercase tracking-wide">
-              {user.role}
-            </span>
+            <span className="text-sm uppercase tracking-wide">{user.role}</span>
             <button
               type="button"
               onClick={logout}
@@ -44,7 +46,7 @@ export default function Layout() {
                 to={link.to}
                 className={({ isActive }) =>
                   `flex min-h-11 items-center whitespace-nowrap rounded-lg px-4 text-base font-semibold ${
-                    isActive ? 'bg-brand text-white' : 'text-brand'
+                    isActive ? "bg-brand text-white" : "text-brand"
                   }`
                 }
               >
@@ -59,5 +61,5 @@ export default function Layout() {
         <Outlet />
       </main>
     </div>
-  )
+  );
 }
