@@ -3,7 +3,11 @@ import { useAuth } from '../context/AuthContext.jsx'
 
 // Only link to pages that exist for that role.
 const NAV = {
-  OFFICER: [{ to: '/deliveries/new', label: 'Record delivery' }],
+  OFFICER: [
+    { to: '/deliveries/new', label: 'Record delivery' },
+    { to: '/stock', label: 'Stock' },
+    { to: '/losses/new', label: 'Log loss' },
+  ],
   FARMER: [{ to: '/my-deliveries', label: 'My deliveries' }],
 }
 

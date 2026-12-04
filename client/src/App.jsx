@@ -2,10 +2,12 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import Home from './pages/Home.jsx'
+import LogLoss from './pages/LogLoss.jsx'
 import Login from './pages/Login.jsx'
 import MyDeliveries from './pages/MyDeliveries.jsx'
 import RecordDelivery from './pages/RecordDelivery.jsx'
 import Register from './pages/Register.jsx'
+import Stock from './pages/Stock.jsx'
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
 
           <Route element={<ProtectedRoute roles={['OFFICER']} />}>
             <Route path="/deliveries/new" element={<RecordDelivery />} />
+            <Route path="/stock" element={<Stock />} />
+            <Route path="/losses/new" element={<LogLoss />} />
           </Route>
 
           <Route element={<ProtectedRoute roles={['FARMER']} />}>
