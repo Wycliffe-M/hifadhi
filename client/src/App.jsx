@@ -1,13 +1,23 @@
-import { useAuth } from './context/AuthContext.jsx'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import Home from './pages/Home.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 
 export default function App() {
-  const { user } = useAuth()
-
   return (
-    <main className="p-6">
-      <h1 className="text-3xl font-bold text-brand">Hifadhi</h1>
-      <p className="mt-2">API: {import.meta.env.VITE_API_URL}</p>
-      <p className="mt-2">Role: {user ? user.role : 'not logged in'}</p>
-    </main>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
