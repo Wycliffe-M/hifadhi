@@ -17,6 +17,14 @@ export function formatKg(value) {
   return `${kg} kg`;
 }
 
+export function formatPrice(value) {
+  const price = Number(value).toLocaleString("en-KE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return `KES ${price}/kg`;
+}
+
 export function formatDate(value) {
   return new Date(value).toLocaleString("en-KE", {
     dateStyle: "medium",
