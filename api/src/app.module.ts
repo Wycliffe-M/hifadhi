@@ -9,6 +9,7 @@ import { CropsModule } from './crops/crops.module';
 import { MembersModule } from './members/members.module';
 import { LossesModule } from './losses/losses.module';
 import { PricesModule } from './prices/prices.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { PricesModule } from './prices/prices.module';
     MembersModule,
     LossesModule,
     PricesModule,
+    DashboardModule,
   ],
   controllers: [AppController],
   providers: [AppService],
