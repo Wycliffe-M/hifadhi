@@ -8,6 +8,7 @@ import { DeliveriesModule } from './deliveries/deliveries.module';
 import { CropsModule } from './crops/crops.module';
 import { MembersModule } from './members/members.module';
 import { LossesModule } from './losses/losses.module';
+import { PricesModule } from './prices/prices.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { LossesModule } from './losses/losses.module';
     CropsModule,
     MembersModule,
     LossesModule,
+    PricesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
