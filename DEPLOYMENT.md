@@ -2,13 +2,13 @@
 
 Hifadhi is deployed as three free-tier services: a PostgreSQL database on Neon, the NestJS API on Render (Web Service) and the React client on Render (Static Site).
 
-| Part | Host | URL |
-| --- | --- | --- |
-| Client | Render Static Site `hifadhi` | https://hifadhi-zpde.onrender.com |
-| API | Render Web Service `hifadhi-api` | https://hifadhi-api-k5ya.onrender.com |
-| Database | Neon project `hifadhi`, branch `production` | not public |
+| Part     | Host                                        | URL                                   |
+| -------- | ------------------------------------------- | ------------------------------------- |
+| Client   | Render Static Site `hifadhi`                | https://hifadhi-zpde.onrender.com     |
+| API      | Render Web Service `hifadhi-api`            | https://hifadhi-api-k5ya.onrender.com |
+| Database | Neon project `hifadhi`, branch `production` | not public                            |
 
-The live API was last deployed from commit `45456e2` (the same commit as `main` when this file was written).
+The live API was last deployed from commit 45456e2. Later commits changed only documentation.
 
 ## 1. Database (Neon)
 
@@ -21,33 +21,33 @@ The live API was last deployed from commit `45456e2` (the same commit as `main` 
 
 ## 2. API (Render Web Service)
 
-| Setting | Value |
-| --- | --- |
-| Repository / branch | `Wycliffe-M/hifadhi`, `main` |
-| Root Directory | `api` |
-| Build Command | `npm install && npx prisma generate && npm run build` |
-| Start Command | `npx prisma migrate deploy && node dist/main.js` |
-| Instance | Free, Frankfurt |
+| Setting             | Value                                                 |
+| ------------------- | ----------------------------------------------------- |
+| Repository / branch | `Wycliffe-M/hifadhi`, `main`                          |
+| Root Directory      | `api`                                                 |
+| Build Command       | `npm install && npx prisma generate && npm run build` |
+| Start Command       | `npx prisma migrate deploy && node dist/main.js`      |
+| Instance            | Free, Frankfurt                                       |
 
 Environment variables (values are set in the Render dashboard and are never committed):
 
-| Key | Purpose |
-| --- | --- |
-| `DATABASE_URL` | Neon pooled connection string |
-| `JWT_SECRET` | Signs login tokens (different from the local value) |
-| `CORS_ORIGIN` | Exact client URL, `https://hifadhi-zpde.onrender.com`, no trailing slash |
-| `NODE_VERSION` | `24` |
+| Key            | Purpose                                                                  |
+| -------------- | ------------------------------------------------------------------------ |
+| `DATABASE_URL` | Neon pooled connection string                                            |
+| `JWT_SECRET`   | Signs login tokens (different from the local value)                      |
+| `CORS_ORIGIN`  | Exact client URL, `https://hifadhi-zpde.onrender.com`, no trailing slash |
+| `NODE_VERSION` | `24`                                                                     |
 
 ## 3. Client (Render Static Site)
 
-| Setting | Value |
-| --- | --- |
-| Repository / branch | `Wycliffe-M/hifadhi`, `main` |
-| Root Directory | `client` |
-| Build Command | `npm install && npm run build` |
-| Publish Directory | `dist` (resolves to `client/dist`) |
-| `VITE_API_URL` | `https://hifadhi-api-k5ya.onrender.com` (no trailing slash) |
-| `NODE_VERSION` | `24` |
+| Setting             | Value                                                       |
+| ------------------- | ----------------------------------------------------------- |
+| Repository / branch | `Wycliffe-M/hifadhi`, `main`                                |
+| Root Directory      | `client`                                                    |
+| Build Command       | `npm install && npm run build`                              |
+| Publish Directory   | `dist` (resolves to `client/dist`)                          |
+| `VITE_API_URL`      | `https://hifadhi-api-k5ya.onrender.com` (no trailing slash) |
+| `NODE_VERSION`      | `24`                                                        |
 
 Redirects/Rewrites rule: source `/*`, destination `/index.html`, action **Rewrite**. Without it, refreshing a deep link such as `/stock` returns a 404, because the host looks for a file at that path instead of letting React Router handle it.
 
@@ -61,17 +61,17 @@ Redirects/Rewrites rule: source `/*`, destination `/index.html`, action **Rewrit
 
 ## 5. Issues met and how they were resolved
 
-| Issue | Cause | Fix |
-| --- | --- | --- |
-| Database connection trouble with the Neon string | `channel_binding` parameter in the copied URL | Removed it; kept `sslmode=require` and the pooled host |
-| Deployed API must not crash on start | The Prisma Client is generated code and is not committed | `npx prisma generate` in the build command |
-| Risk of data loss in production | `migrate dev` can reset a database | Start command uses `migrate deploy` only |
-| Browser blocked client requests (CORS) | API only allowed `http://localhost:5173` | Set `CORS_ORIGIN` to the exact client URL; the API redeployed |
-| Deep links and refresh returned 404 | Static host looked for a physical file | Rewrite rule `/*` to `/index.html` |
-| API URL missing in the built client | Vite bakes `VITE_API_URL` in at build time | Set it on Render before the build; changing it needs a redeploy |
-| Node version mismatch | Render default may be older than the toolchain needs | `NODE_VERSION=24` on both services |
-| Static site could not list the repo | Render's GitHub app could initially see only another repository | Connected the public repository by URL; also added the repo in GitHub, Settings, Applications, Render |
-| `prisma: command not found` (if it ever appears in the build) | Prisma CLI in `devDependencies` | Move `prisma` to `dependencies` in `api/package.json` |
+| Issue                                                         | Cause                                                           | Fix                                                                                                   |
+| ------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Database connection trouble with the Neon string              | `channel_binding` parameter in the copied URL                   | Removed it; kept `sslmode=require` and the pooled host                                                |
+| Deployed API must not crash on start                          | The Prisma Client is generated code and is not committed        | `npx prisma generate` in the build command                                                            |
+| Risk of data loss in production                               | `migrate dev` can reset a database                              | Start command uses `migrate deploy` only                                                              |
+| Browser blocked client requests (CORS)                        | API only allowed `http://localhost:5173`                        | Set `CORS_ORIGIN` to the exact client URL; the API redeployed                                         |
+| Deep links and refresh returned 404                           | Static host looked for a physical file                          | Rewrite rule `/*` to `/index.html`                                                                    |
+| API URL missing in the built client                           | Vite bakes `VITE_API_URL` in at build time                      | Set it on Render before the build; changing it needs a redeploy                                       |
+| Node version mismatch                                         | Render default may be older than the toolchain needs            | `NODE_VERSION=24` on both services                                                                    |
+| Static site could not list the repo                           | Render's GitHub app could initially see only another repository | Connected the public repository by URL; also added the repo in GitHub, Settings, Applications, Render |
+| `prisma: command not found` (if it ever appears in the build) | Prisma CLI in `devDependencies`                                 | Move `prisma` to `dependencies` in `api/package.json`                                                 |
 
 ## 6. Known deployment limitations
 
