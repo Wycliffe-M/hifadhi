@@ -67,7 +67,11 @@ describe('LossesService', () => {
 
   it('rejects a loss larger than stock with the available amount (400)', async () => {
     setStock(60, 12.5);
-    const big = { ...dto, quantityKg: 100 } as unknown as CreateLossDto;
+    const big = {
+  cropId: 1,
+  cause: 'MOULD',
+  quantityKg: 100,
+} as unknown as CreateLossDto;
 
     await expect(service.create(officer, big)).rejects.toThrow(
       BadRequestException,
