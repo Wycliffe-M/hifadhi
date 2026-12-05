@@ -7,6 +7,7 @@ const NAV = {
     { to: "/deliveries/new", label: "Record delivery" },
     { to: "/stock", label: "Stock" },
     { to: "/losses/new", label: "Log loss" },
+    { to: "/dashboard", label: "Dashboard" },
     { to: "/prices", label: "Prices" },
   ],
   FARMER: [
