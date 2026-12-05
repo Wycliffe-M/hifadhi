@@ -13,7 +13,7 @@ I used **Claude (Anthropic) as a pair-programming assistant** throughout the pro
 - **Learning & verification:** I asked Claude to walk through key files and checked my own understanding by answering "explain it back" questions before moving on.
 - **Version control & deployment:** I managed all Git workflows (branches, commits, pull requests, merges) and handled all deployment setup across Neon, Render, and GitHub.
 
-I am a few weeks into programming, so I could not have built a full-stack system of this scope unaided in six weeks. Using AI bridged syntax gaps while I focused on product design, business rules, testing, and shipping a working app—and this log documents that honestly on purpose.
+I am a few weeks into programming, so I could not have built a full-stack system of this scope unaided in six weeks. Using AI bridged syntax gaps while I focused on product design, business rules, testing, and shipping a working app, and this log documents that honestly on purpose.
 
 ## Decisions that were mine
 
